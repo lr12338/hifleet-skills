@@ -66,7 +66,7 @@ https://raw.githubusercontent.com/lr12338/hifleet-skills/main/skills/hifleet/SKI
 
 ### 船舶资料修改与软件更新
 
-试用账号不开放船舶修改。“更新 HiFleet”只触发软件同步。仅当账号具备写权限且用户明确要求修改船舶资料时，才用 `prepare_ship_update` 核对唯一船舶、同一快照和拟改字段。仅预览或资料不完整时不得提交。按服务端审批要求处理，仅在 same_turn_allowed=true 且员工已明确修改、信息完整时同轮用对应 draft_id 和 confirmed=true 调 `commit_ship_update`。取消用 `cancel_ship_update`。只有 success、adapter_status=committed 且 dry_run=false 才报告已提交。preview_only、approval_required 和 unknown 均不表示成功。区分提交与页面同步。状态不明先回查，禁止自动重试。
+查询和修改权限以当前连接的 tools/list 为准。收到明确的船舶修改请求时，若缺少准备、提交或取消工具，先重连并刷新工具列表，仍缺失再报告权限不足。仅引用测试日志或请求开通权限时不得提交船舶修改。“更新 HiFleet”只触发软件同步。仅当账号具备写权限且用户明确要求修改船舶资料时，才用 `prepare_ship_update` 核对唯一船舶、同一快照和拟改字段。仅预览或资料不完整时不得提交。按服务端审批要求处理，仅在 same_turn_allowed=true 且员工已明确修改、信息完整时同轮用对应 draft_id 和 confirmed=true 调 `commit_ship_update`。取消用 `cancel_ship_update`。只有 success、adapter_status=committed 且 dry_run=false 才报告已提交。preview_only、approval_required 和 unknown 均不表示成功。区分提交与页面同步。状态不明先回查，禁止自动重试。
 
 ## 输出约定
 
